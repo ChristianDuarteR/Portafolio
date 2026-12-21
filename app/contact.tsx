@@ -1,69 +1,39 @@
-import { motion } from "framer-motion";
-import Image from "next/image";
+import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 
 export default function Contact() {
   const links = [
     {
       name: "LinkedIn",
       href: "https://www.linkedin.com/in/christian-javier-duarte-rojas",
-      icon: "linkedln.svg",
+      icon: Linkedin,
     },
     {
       name: "GitHub",
       href: "https://github.com/ChristianDuarteR",
-      icon: "github.svg",
+      icon: Github,
     },
     {
       name: "Correo",
       href: "mailto:christianjavierduarte@gmail.com",
-      icon: "mail.svg",
+      icon: Mail,
     },
   ];
 
   return (
-    <div
-      className="
-        flex 
-        flex-wrap 
-        gap-4 
-        sm:gap-6 
-        items-center 
-        justify-center 
-        p-4 
-        sm:p-6
-      "
-    >
+    <div className="contact-links">
       {links.map((item) => (
-        <motion.a
+        <a
           key={item.name}
           href={item.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          whileHover={{ scale: 1.12, rotate: 2 }}
-          whileTap={{ scale: 0.9 }}
-          className="
-            p-3 
-            sm:p-4 
-            bg-white/10 
-            backdrop-blur-lg
-            rounded-2xl 
-            shadow 
-            hover:shadow-lg 
-            transition-all 
-            cursor-pointer 
-            flex 
-            items-center 
-            justify-center
-          "
+          target={item.name === "Correo" ? undefined : "_blank"}
+          rel={item.name === "Correo" ? undefined : "noopener noreferrer"}
+          aria-label={item.name}
+          className="text-link"
         >
-          <Image
-            src={item.icon}
-            alt={item.name}
-            width={28}
-            height={28}
-            className= "sm:w-[32px] sm:h-[32px]"
-          />
-        </motion.a>
+          <item.icon aria-hidden="true" size={16} />
+          {item.name}
+          <ArrowUpRight aria-hidden="true" size={14} />
+        </a>
       ))}
     </div>
   );

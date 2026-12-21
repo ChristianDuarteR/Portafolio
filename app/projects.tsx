@@ -1,104 +1,77 @@
-import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 
 type ProjectCardProps = {
+  number: number;
+  tone: "lime" | "violet" | "night";
   name: string;
-  techIcons: {
-    icon: string;
-    color?: string;
-  }[];
+  context?: string;
+  description: string;
+  impact?: string;
+  impactLabel?: string;
+  technologies: string[];
   links: { label: string; url: string }[];
+  featured?: boolean;
 };
 
-export default function Proyect({ name, techIcons, links }: ProjectCardProps) {
+export default function Proyect({
+  number,
+  tone,
+  name,
+  context,
+  description,
+  impact,
+  impactLabel,
+  technologies,
+  links,
+  featured = false,
+}: ProjectCardProps) {
+  const toneClass = {
+    lime: "project-card-lime",
+    violet: "project-card-violet",
+    night: "project-card-night",
+  }[tone];
+
   return (
-    <div
-      className="
-        p-4
-        sm:p-6
-        rounded-2xl 
-        bg-white/10 
-        backdrop-blur-md
-        border border-white/20 
-        shadow-sm 
-        hover:shadow-md 
-        transition-all 
-        flex 
-        flex-col 
-        gap-5
-      "
+    <article
+      className={`project-card ${toneClass} ${featured ? "project-card-featured" : ""}`}
     >
-      <h3 className="text-lg sm:text-xl font-semibold text-gray-100">
-        {name}
-      </h3>
-
-      <div
-        className="
-          flex 
-          items-center 
-          gap-3 
-          sm:gap-4 
-          flex-wrap
-        "
-      >
-        {techIcons.map((t, i) => (
-          <div
-            key={i}
-            className={`
-              rounded-xl
-              ${t.color ?? "bg-white/10"}
-              backdrop-blur-sm 
-              p-2 
-              sm:p-3 
-              border border-white/20 
-              flex 
-              items-center 
-              justify-center 
-              w-12 
-              h-12 
-              sm:w-14 
-              sm:h-14
-            `}
-          >
-            <Image
-              src={t.icon}
-              alt="tech"
-              width={100}
-              height={100}
-              className="object-contain"
-            />
-          </div>
-        ))}
+      <header className="project-card-header">
+        <span>CASE / {String(number).padStart(2, "0")}</span>
+        <span>{context ?? "SOFTWARE / PRODUCT"}</span>
+      </header>
+      <div className="project-card-body">
+        <div>
+          <h3 className="project-card-title">{name}</h3>
+          <p className="project-card-description">{description}</p>
+        </div>
+        {impact && impactLabel && (
+          <aside className="project-impact">
+            <span className="impact-value">{impact}</span>
+            <span className="impact-label">{impactLabel}</span>
+          </aside>
+        )}
       </div>
-
-      <div
-        className="
-          flex 
-          flex-wrap 
-          gap-3 
-          sm:gap-4
-        "
-      >
-        {links.map((link, i) => (
-          <a
-            key={i}
-            href={link.url}
-            target="_blank"
-            className="
-              text-xs 
-              sm:text-sm 
-              px-3 
-              py-1.5 
-              rounded-lg 
-              bg-purple-600/30 
-              text-purple-200 
-              hover:bg-purple-600/50 
-              transition-colors
-            "
-          >
-            {link.label}
-          </a>
-        ))}
-      </div>
-    </div>
+      <footer className="project-card-footer">
+        <div className="project-technologies" aria-label="Tecnologías">
+          {technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
+        </div>
+        <div className="project-links">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-link"
+            >
+              {link.label}
+              <ArrowUpRight aria-hidden="true" size={15} />
+            </a>
+          ))}
+        </div>
+      </footer>
+    </article>
   );
 }

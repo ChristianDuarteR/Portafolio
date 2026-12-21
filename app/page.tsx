@@ -1,210 +1,373 @@
-"use client";
 import Image from "next/image";
+import { ArrowDownRight, ArrowUpRight, MoveUpRight } from "lucide-react";
 import Contact from "./contact";
 import Experience from "./experience";
 import Proyect from "./projects";
 
-const NAME = "Christian Duarte";
-const ROLE = "Desarrollador FullStack";
+const NAME = "Christian Duarte Rojas";
 const LOCATION = "Bogotá, Colombia";
 const PHONE_NUMBER = "573002853566";
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hola Christian vi tu portafolio y me gustaría contactarte para conocerte mejor. ¿Podemos conectarnos para discutir más detalles?"
+  "Hola Christian, vi tu portafolio y me gustaría conversar contigo."
 );
 const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=${PHONE_NUMBER}&text=${WHATSAPP_MESSAGE}`;
 
-export const projects = [
+const projects = [
   {
     id: 1,
-    name: "IA y Big Data para análisis de sentimientos en reseñas",
-
-    techIcons: [
-      { icon: "/flask.svg", color: "bg-white/30" },
-      { icon: "/react.svg", color: "bg-sky-500/20" },
-      { icon: "/mongo.svg", color: "bg-green-600/20" },
-    ],
-
+    tone: "lime" as const,
+    name: "MedProcedures",
+    context: "Fundación Cardio Infantil · 2025",
+    description:
+      "App clínica para registrar procedimientos, con despliegue on-premise en Docker.",
+    impact: "50 %",
+    impactLabel: "menos tiempo en la gestión diaria de cirugías",
+    technologies: ["Thymeleaf", "Spring Boot", "MySQL", "Docker", "On-premise"],
     links: [
-      { label: "GitHub BackEnd", url: "https://github.com/Medina95/ReviewBack" },
-      { label: "GitHub FrontEnd", url: "https://github.com/Medina95/Proyecto-front" },
-      { label: "Demostración", url: "https://www.youtube.com/watch?v=rJPe5Ea8vxM" },
+      {
+        label: "Ver demostración",
+        url: "https://www.youtube.com/watch?v=4lHCgaHd9Qs",
+      },
     ],
   },
-
   {
     id: 2,
-    name: "Cenizas del Pasado - Videojuego Multijugador Online",
-
-    techIcons: [
-      { icon: "/docker.svg", color: "bg-blue-500/20" },
-      { icon: "/nodejs.svg", color: "bg-green-500/20" },
-      { icon: "/angular.svg", color: "bg-red-500/20" },
-      { icon: "/java.svg", color: "bg-orange-500/20" },
-      { icon: "/mongo.svg", color: "bg-green-600/20" },
+    tone: "violet" as const,
+    name: "Cenizas del Pasado",
+    context: "Escuela Colombiana de Ingeniería Julio Garavito · 2024",
+    description:
+      "RPG web sobre conciencia ambiental, con salas multijugador en tiempo real.",
+    technologies: [
+      "Angular",
+      "Spring Boot",
+      "Express.js",
+      "MongoDB",
+      "Sockets",
+      "Azure",
     ],
-
-    links: [{ label: "Demostración", url: "https://www.youtube.com/watch?v=tqIWOVZXyY8" }],
+    links: [
+      {
+        label: "Ver demostración",
+        url: "https://www.youtube.com/watch?v=tqIWOVZXyY8",
+      },
+    ],
   },
-
   {
     id: 3,
-    name: "MedProcedures - Plataforma de Gestión Médica",
-
-    techIcons: [
-      { icon: "/java.svg", color: "bg-orange-500/20" },
-      { icon: "/springboot.svg", color: "bg-green-400/20" },
-      { icon: "/mysql.svg", color: "bg-blue-300/20" },
-    ],
-
+    tone: "night" as const,
+    name: "Análisis de sentimiento en reseñas",
+    context: "IA · Big Data · Aplicación web",
+    description:
+      "Análisis de reseñas con interfaz en React, API en Flask y MongoDB.",
+    technologies: ["Flask", "React", "MongoDB", "IA y Big Data"],
     links: [
-      { label: "Demostración", url: "https://www.youtube.com/watch?v=4lHCgaHd9Qs" },
+      {
+        label: "Ver demostración",
+        url: "https://www.youtube.com/watch?v=rJPe5Ea8vxM",
+      },
+      { label: "Backend", url: "https://github.com/Medina95/ReviewBack" },
+      { label: "Frontend", url: "https://github.com/Medina95/Proyecto-front" },
     ],
   },
 ];
 
-const experiencias = [
+const experiences = [
   {
     id: 1,
-    company: "InproExt",
-    title: "Desarrollador FullStack",
-    period: "Diciembre 2024 - Junio 2025",
+    current: true,
+    company: "Bord",
+    role: "Full Stack Developer",
+    period: "2026",
     description:
-      "Diseñé e implementé HumanPower desde cero, una plataforma de gestión de desempeño para empresas con cientos de colaboradores. Definí su arquitectura técnica usando Python, Vue y PostgreSQL, priorizando escalabilidad, seguridad y mantenibilidad. Desarrollé sus módulos clave: ingesta masiva de datos, motor de evaluaciones, analítica de talento e integración de IA para detectar brechas de habilidades y recomendar rutas de aprendizaje. También construí una experiencia de usuario clara y funcional. Además, presenté la solución a clientes potenciales, demostrando su valor técnico y generando alto interés empresarial. Dejé una demo totalmente funcional y preparada para ser continuada sin afectar la continuidad del proyecto.",
-    image: "logo-inproext.png",
+      "Construyo productos web con React y NestJS: interfaces, APIs REST y microservicios.",
+    technologies: ["React", "NestJS", "APIs REST", "Microservicios"],
   },
   {
     id: 2,
-    company: "BenditaEssence",
-    title: "Desarrollador Técnico",
-    period: "Junio 2025 - Actualidad",
+    company: "BenditaEss",
+    role: "Technical Developer",
+    period: "2025",
     description:
-      "Como Desarrollador Técnico en BenditaEssence hago parte del equipo core de integraciones en Salesforce, trabajando directamente con clientes para mejorar y automatizar procesos empresariales. Utilizo Node.js, Apex (similar a Java), HTML, CSS y APIs REST para crear flujos avanzados, personalizaciones y conectores que optimizan operaciones y fortalecen la gestión comercial. Participo en todo el ciclo: análisis funcional, diseño técnico, desarrollo, pruebas y acompañamiento al cliente. He implementado soluciones exitosas para empresas como Constructora Capital, Rápido Ochoa, Factor Legal,entre otras logrando mejorar sus procesos internos y la eficiencia de sus equipos a través de automatizaciones e integraciones escalables dentro del CRM.",
-    image: "logo-benditaessence.png",
+      "Desarrollo e integraciones en Salesforce; cobertura de pruebas superior al 75 %.",
+    technologies: ["Salesforce", "Apex", "LWC", "REST / SOAP", "Data Cloud"],
   },
+  {
+    id: 3,
+    company: "InproExt",
+    role: "Junior Software Developer Full Stack",
+    period: "2025",
+    description:
+      "Módulos de datos y analítica con IA para una plataforma de gestión del desempeño.",
+    technologies: ["Python", "Vue", "PostgreSQL", "IA"],
+  },
+];
+
+const currentStack = ["React", "NestJS", "TypeScript", "Node.js", "REST APIs"];
+
+const stackLayers = [
+  {
+    id: "01",
+    label: "UI / FRONTEND",
+    title: "React",
+    detail: "TypeScript",
+    tone: "lime",
+  },
+  {
+    id: "02",
+    label: "SERVER / BACKEND",
+    title: "NestJS",
+    detail: "Node.js · Microservicios",
+    tone: "violet",
+  },
+  {
+    id: "03",
+    label: "CONNECT / API",
+    title: "REST APIs",
+    detail: "Integraciones",
+    tone: "night",
+  },
+];
+
+const additionalStack = [
+  "Angular",
+  "Vue",
+  "Spring Boot",
+  "Python",
+  "PostgreSQL",
+  "MongoDB",
+  "Azure",
+  "Docker",
+  "Salesforce",
 ];
 
 export default function Page() {
   return (
-    <main className="min-h-screen">
-
-      <header className="w-full border-b border-white/10 sticky top-0 backdrop-blur-md z-10">
-        <div className="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between flex-wrap gap-4">
-          
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-full overflow-hidden">
-              <Image
-                src="/christian-duarte.jpeg"
-                alt="Profile"
-                width={48}
-                height={48}
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <div>
-              <h1 className="text-lg font-semibold text-white">{NAME}</h1>
-              <p className="text-xs text-white/60">{ROLE}</p>
-            </div>
-          </div>
-
-          <nav className="flex flex-wrap gap-4 text-sm text-white/70 justify-center sm:justify-end">
-            <a href="#home" className="hover:text-white">Inicio</a>
-            <a href="#experience" className="hover:text-white">Experiencia</a>
-            <a href="#projects" className="hover:text-white">Proyectos</a>
-            <a href="#sobremi" className="hover:text-white">Sobre mí</a>
-            <a href="#contact" className="hover:text-white">Contacto</a>
+    <main id="home" className="min-h-screen">
+      <header className="site-header sticky top-0 z-20">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-5 px-5 py-4 sm:px-8">
+          <a
+            href="#home"
+            className="wordmark"
+            aria-label="Christian Duarte Rojas — inicio"
+          >
+            CDR<span>.</span>
+          </a>
+          <nav aria-label="Navegación principal" className="site-nav">
+            <a href="#projects">Proyectos</a>
+            <a href="#experience">Trayectoria</a>
+            <a href="#stack">Stack</a>
+            <a href="#contact" className="nav-contact">
+              Hablemos <MoveUpRight aria-hidden="true" size={14} />
+            </a>
           </nav>
         </div>
       </header>
 
-      <section id='home' className="text-center py-16 px-4">
-        <h2 className="text-4xl font-bold mb-4 text-white">Hola! soy {NAME}</h2>
-        <p className="text-white/70 text-lg max-w-xl mx-auto">
-          {ROLE} con experiencia construyendo aplicaciones completas. Me apasiona el desarrollo de software y estoy constantemente, aprendiendo para mejorar cada día. Actualmente me encuentro 
-          <span className="text-green-400"> disponible para trabajar</span>.
-        </p>
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <section className="hero-section grid gap-10 py-12 sm:py-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-14">
+          <div className="hero-copy">
+            <p className="hero-kicker eyebrow">
+              <span className="status-dot" />
+              CHRISTIAN DUARTE <span>/</span> FULL STACK DEVELOPER
+            </p>
+            <h1 className="display-title mt-7 max-w-3xl">
+              De React
+              <br />
+              a <span>producción.</span>
+            </h1>
+            <p className="hero-intro mt-6 max-w-xl">
+              Creo productos web con <strong>React, NestJS y TypeScript.</strong>
+            </p>
 
-        <a
-          href={WHATSAPP_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-6 w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-green-600 hover:bg-green-700 px-6 py-3 rounded-lg font-medium"
-        >
-          <Image src="/whatsapp.svg" alt="WhatsApp Icon" width={24} height={24} className="w-5 h-5" />
-          Contáctame vía WhatsApp
-        </a>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">
+              <a href="#projects" className="action-link action-link-primary">
+                Ver proyectos
+                <ArrowDownRight aria-hidden="true" size={17} />
+              </a>
+              <a
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="action-link action-link-secondary"
+              >
+                Hablemos
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+            </div>
+            <div className="hero-meta">
+              <span>{LOCATION}</span>
+              <span>Construyo de interfaz a API</span>
+            </div>
+          </div>
 
-        <Contact />
-      </section>
+          <div className="hero-art">
+            <figure className="hero-portrait">
+              <Image
+                src="/christian-duarte.jpeg"
+                alt={`Retrato de ${NAME}`}
+                width={280}
+                height={360}
+                className="portrait-image"
+                loading="eager"
+              />
+              <figcaption>CHRISTIAN DUARTE · BOGOTÁ</figcaption>
+            </figure>
+            <div className="hero-sticker hero-sticker-top" aria-hidden="true">
+              {"{ }"} <span>FULL STACK</span>
+            </div>
+            <div className="hero-sticker hero-sticker-bottom">
+              <span>IDEA → INTERFAZ → API</span>
+              <ArrowDownRight aria-hidden="true" size={17} />
+            </div>
+            <span className="hero-art-index" aria-hidden="true">01 / 04</span>
+          </div>
+        </section>
 
-      <section id="experience" className="text-center px-4">
-        <h3 className="text-3xl font-bold mb-8 text-left text-white">Experiencia</h3>
-
-        <div className="flex flex-col gap-6">
-          {experiencias.map((exp) => (
-            <Experience
-              key={exp.id}
-              logo={exp.image}
-              company={exp.company}
-              role={exp.title}
-              start={exp.period.split(" - ")[0]}
-              end={exp.period.split(" - ")[1]}
-              description={exp.description}
-            />
-          ))}
+        <div className="stack-marquee" aria-label="Stack principal">
+          <p className="sr-only">{currentStack.join(", ")}</p>
+          <div className="marquee-track" aria-hidden="true">
+            {[0, 1].map((copy) => (
+              <div className="marquee-group" key={copy}>
+                {currentStack.map((technology) => (
+                  <span className="marquee-word" key={technology}>
+                    {technology}<i aria-hidden="true">✳</i>
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 space-y-32">
-
-        <section id="projects">
-          <h3 className="text-3xl font-bold mb-8 text-left flex items-center gap-2 text-white">
-            <span className="text-purple-400 font-mono">{'</>'}</span> Proyectos
-          </h3>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            {projects.map((project) => (
+        <section id="projects" className="content-section">
+          <div className="section-heading">
+            <div>
+              <p className="section-index">01 / Selección</p>
+              <h2 className="section-title">Hecho para usarse.</h2>
+            </div>
+            <p className="section-intro">Interfaces, servicios y producto.</p>
+          </div>
+          <div className="project-grid">
+            {projects.map(({ id, ...project }) => (
               <Proyect
-                key={project.id}
-                name={project.name}
-                techIcons={project.techIcons}
-                links={project.links}
+                key={id}
+                {...project}
+                number={id}
+                featured={id === 1}
               />
             ))}
           </div>
         </section>
 
-        <section id="sobremi" className="text-left px-1">
-          <h3 className="text-3xl font-bold mb-8 text-white">Sobre mí</h3>
-
-          <div className="space-y-6 text-lg leading-relaxed text-gray-300">
-            <p>
-              Soy un desarrollador en crecimiento que se enfoca en aprender de forma autónoma y constante, 
-              siempre buscando tecnologías que me reten y que fortalezcan mi stack. Mi experiencia en entornos reales 
-              incluyendo desarrollo full stack, backend con Python/Django, Salesforce, Nuxt y despliegues con Docker 
-              me ha permitido desarrollar una mentalidad altamente adaptable, orientada a resolver problemas y 
-              comprender un proyecto de punta a punta.
-            </p>
-
-            <p>
-              Me motiva mantenerme a la vanguardia, explorar nuevas herramientas y aplicar buenas prácticas modernas 
-              para construir soluciones escalables, mantenibles y alineadas con las necesidades del negocio.
-            </p>
-
+        <section id="experience" className="content-section">
+          <div className="section-heading">
+            <div>
+              <p className="section-index">02 / Career.log</p>
+              <h2 className="section-title">Mi ruta a producción.</h2>
+            </div>
+            <p className="section-intro">Commits que se convirtieron en producto.</p>
+          </div>
+          <div className="experience-log">
+            <div className="experience-log-header">
+              <div className="log-window-dots" aria-hidden="true">
+                <span />
+                <span />
+                <span />
+              </div>
+              <span>~/christian/career.log</span>
+              <span>3 ENTRIES</span>
+            </div>
+            <div className="experience-list">
+              {experiences.map(({ id, ...experience }) => (
+                <Experience key={id} index={id} {...experience} />
+              ))}
+            </div>
+            <div className="experience-log-footer">
+              <span>END OF LOG</span>
+              <span>HEAD → FULL STACK DEVELOPER</span>
+            </div>
           </div>
         </section>
 
+        <section id="stack" className="content-section stack-section">
+          <div className="section-heading stack-section-heading">
+            <div>
+              <p className="section-index">03 / Stack</p>
+              <h2 className="section-title">Mi stack, por capas.</h2>
+            </div>
+            <div className="study-card">
+              <div className="study-card-header">
+                <span>FORMACIÓN / EN CURSO</span>
+                <span className="study-card-signal" aria-hidden="true" />
+              </div>
+              <h3>Estudiante de maestría</h3>
+              <p>Escuela Colombiana de Ingeniería Julio Garavito</p>
+              <span className="study-degree">Ingeniería de Sistemas · 2025</span>
+            </div>
+          </div>
 
-        <section id="contact" className="text-center px-4 text-white">
-          <h3 className="text-3xl font-bold mb-4">¡Mándame un mensaje!</h3>
-          <Contact />
+          <div className="stack-map">
+            <div className="stack-map-header">
+              <span>CHRISTIAN_STACK.MAP</span>
+              <span><i aria-hidden="true" /> STACK ACTUAL</span>
+            </div>
+            <div className="stack-flow">
+              {stackLayers.map((layer) => (
+                <article
+                  className={`stack-layer stack-layer-${layer.tone}`}
+                  key={layer.id}
+                >
+                  <div className="stack-layer-header">
+                    <span>{layer.id} / {layer.label}</span>
+                    <span className="stack-layer-mark" aria-hidden="true">↗</span>
+                  </div>
+                  <h3>{layer.title}</h3>
+                  <p>{layer.detail}</p>
+                </article>
+              ))}
+            </div>
+            <div className="stack-map-footer">
+              <span>FRONTEND → BACKEND → INTEGRACIONES</span>
+              <span>FULL STACK / 2026</span>
+            </div>
+          </div>
+
+          <div className="stack-secondary">
+            <span className="eyebrow">TAMBIÉN HE USADO</span>
+            <div className="stack-pills">
+              {additionalStack.map((technology) => (
+                <span className="stack-pill" key={technology}>
+                  {technology}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="language-line">
+            Español nativo <span>/</span> Inglés B2 <span>/</span> Francés A2
+          </div>
         </section>
 
+        <section id="contact" className="contact-section">
+          <div>
+            <p className="section-index">04 / Siguiente paso</p>
+            <h2 className="contact-title">
+              ¿Lo hacemos
+              <br />
+              realidad?
+            </h2>
+          </div>
+          <div className="contact-bottom">
+            <p>Una idea, un producto o un buen reto. Hablemos.</p>
+            <Contact />
+          </div>
+        </section>
       </div>
 
-      <footer className="mt-5 py-6 border-t border-white/10 text-center text-white/40 text-sm">
-        © {2025} {NAME} {LOCATION}. Portafolio construido con Next.js & Tailwind.
+      <footer className="site-footer">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-2 px-5 py-5 sm:flex-row sm:px-8">
+          <span>{NAME} · {LOCATION}</span>
+          <span>React · NestJS · {new Date().getFullYear()}</span>
+        </div>
       </footer>
-
     </main>
   );
 }

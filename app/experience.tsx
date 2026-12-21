@@ -1,103 +1,48 @@
-import Image, { StaticImageData } from "next/image";
-
 type ExperienceProps = {
-  logo: StaticImageData | string;
+  index: number;
+  current?: boolean;
   company: string;
   role: string;
-  start: string;
-  end: string;
+  period: string;
   description: string;
+  technologies: string[];
 };
 
 export default function Experience({
-  logo,
+  index,
+  current = false,
   company,
   role,
-  start,
-  end,
+  period,
   description,
+  technologies,
 }: ExperienceProps) {
-  const validLogo =
-    typeof logo === "string" && !logo.startsWith("/")
-      ? "/" + logo
-      : logo;
-
   return (
-    <div
-      className="
-        relative 
-        flex 
-        flex-col 
-        p-4 
-        sm:p-6 
-        rounded-xl 
-        bg-white/5 
-        border 
-        border-white/10 
-        shadow-sm 
-        hover:shadow-md 
-        transition-all 
-        backdrop-blur-md
-      "
+    <article
+      className={`experience-row ${current ? "experience-row-current" : ""}`}
     >
-      <div
-        className="
-          flex 
-          flex-col 
-          sm:flex-row 
-          sm:items-center 
-          justify-between 
-          w-full 
-          mb-3 
-          gap-3
-        "
-      >
-        <span className="text-sm text-gray-400 whitespace-nowrap">
-          {start} — {end}
-        </span>
-
-        <div className="flex justify-start sm:justify-end">
-<Image
-  src={validLogo}
-  alt={company}
-  width={180}
-  height={180}
-  className="
-    object-contain 
-    w-36 
-    h-14 
-    sm:w-48 
-    sm:h-20
-    opacity-80
-  "
-/>
-
-
-
+      <div className="experience-marker" aria-hidden="true">
+        <span>{String(index).padStart(2, "0")}</span>
+        <span className="experience-marker-line" />
+      </div>
+      <div className="experience-content">
+        <div className="experience-heading">
+          <div>
+            <span className="experience-release">
+              {current ? "CURRENT RELEASE" : `RELEASE / ${period}`}
+            </span>
+            <h3>{role}</h3>
+            <span className="experience-company">{company}</span>
+          </div>
+          <span className="experience-period">{current ? "AHORA" : period}</span>
+        </div>
+        <p className="experience-description">{description}</p>
+        <div className="experience-technologies" aria-label="Tecnologías">
+          {technologies.map((technology) => (
+            <span key={technology}>{technology}</span>
+          ))}
         </div>
       </div>
-
-      <div className="flex flex-col sm:flex-row sm:items-center gap-1 mb-2">
-        <h3 className="text-lg sm:text-xl font-bold text-pink-300">
-          {role}
-        </h3>
-
-        <span className="text-sm sm:text-base text-purple-300 sm:ml-2">
-          · {company}
-        </span>
-      </div>
-
-      <p
-        className="
-          text-sm 
-          sm:text-base 
-          text-pretty 
-          text-gray-300 
-          leading-relaxed
-        "
-      >
-        {description}
-      </p>
-    </div>
+    </article>
   );
 }

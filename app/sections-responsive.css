@@ -1,0 +1,55 @@
+@media (max-width: 767px) {
+  .stack-section {
+    padding: 1.3rem;
+  }
+
+  .experience-row {
+    grid-template-columns: 2rem minmax(0, 1fr);
+    gap: 0.7rem;
+    padding-right: 0.3rem;
+    padding-left: 0.3rem;
+  }
+
+  .stack-section .section-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .study-card {
+    width: 100%;
+  }
+
+  .stack-flow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .stack-layer {
+    min-height: 10.5rem;
+  }
+
+  .stack-layer:not(:last-child)::after {
+    top: auto;
+    right: 50%;
+    bottom: -1.35rem;
+    transform: translate(50%, 50%) rotate(90deg);
+    animation-name: flow-nudge-vertical;
+  }
+
+  .stack-secondary {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+  }
+
+  .stack-map-header,
+  .stack-map-footer {
+    font-size: 0.48rem;
+  }
+}
+
+@keyframes flow-nudge-vertical {
+  50% {
+    translate: 0 0.15rem;
+  }
+}
